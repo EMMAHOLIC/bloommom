@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloomMom LA — LA 엄마 커뮤니티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --rose:     #D4537E;
+  --rose-lt:  #FBEAF0;
+  --rose-md:  #F4C0D1;
+  --rose-dk:  #72243E;
+  --rose-600: #993556;
+  --blush:    #D85A30;
+  --blush-lt: #FAECE7;
+  --sage:     #1D9E75;
+  --sage-lt:  #E1F5EE;
+  --sage-dk:  #085041;
+  --lav:      #7F77DD;
+  --lav-lt:   #EEEDFE;
+  --lav-dk:   #3C3489;
+  --amber:    #BA7517;
+  --amber-lt: #FAEEDA;
+  --amber-dk: #633806;
+  --gray-50:  #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+  --white:    #FFFFFF;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  min-height: 100vh;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input  { font-family: inherit; border: none; outline: none; background: none; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+  position: sticky; top: 0; z-index: 100;
+  padding: 0 28px; height: 60px;
+  display: flex; align-items: center; gap: 0;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; margin-right: 28px; flex-shrink: 0;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--rose-lt); border: 2px solid var(--rose-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.brand-text { line-height: 1.2; }
+.brand-name { font-size: 17px; font-weight: 700; color: var(--rose-dk); }
+.brand-name span { color: var(--rose); }
+.brand-sub  { font-size: 10px; color: var(--rose-600); }
+
+.nav-links { display: flex; align-items: center; gap: 2px; flex: 1; }
+.nav-btn {
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  font-size: 13px; color: var(--gray-500);
+  transition: background .15s, color .15s;
+}
+.nav-btn:hover { background: var(--gray-100); color: var(--gray-900); }
+.nav-btn.active { background: var(--rose-lt); color: var(--rose-dk); font-weight: 500; }
+
+.nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* Language switcher */
+.lang-pill {
+  display: flex; gap: 1px; background: var(--gray-100);
+  border: 1px solid var(--gray-200); border-radius: 99px; padding: 3px;
+}
+.lang-btn {
+  padding: 3px 8px; border-radius: 99px;
+  font-size: 11px; font-weight: 500; color: var(--gray-500);
+  transition: background .15s, color .15s;
+}
+.lang-btn.active { background: var(--rose); color: var(--white); }
+.lang-btn:hover:not(.active) { background: var(--gray-200); }
+
+.notif-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--gray-200);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-500); position: relative;
+  transition: background .15s;
+}
+.notif-btn:hover { background: var(--gray-50); }
+.notif-dot {
+  width: 7px; height: 7px; background: var(--rose);
+  border-radius: 50%; position: absolute;
+  top: 6px; right: 6px; border: 2px solid var(--white);
+}
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--rose-lt); border: 2px solid var(--rose-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--rose-dk); cursor: pointer;
+}
+.btn-rose {
+  padding: 7px 18px; background: var(--rose); color: var(--white);
+  border-radius: 99px; font-size: 13px; font-weight: 500;
+  transition: background .15s;
+}
+.btn-rose:hover { background: var(--rose-600); }
+.btn-outline {
+  padding: 7px 18px; background: transparent; color: var(--rose-dk);
+  border: 1.5px solid var(--rose-md); border-radius: 99px;
+  font-size: 13px; font-weight: 500; transition: background .15s;
+}
+.btn-outline:hover { background: var(--rose-lt); }
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--rose-lt);
+  border-bottom: 1px solid var(--rose-md);
+  padding: 32px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--rose-md); color: var(--rose-dk);
+  font-size: 11px; font-weight: 500; padding: 4px 12px;
+  border-radius: 99px; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; color: var(--rose-dk); line-height: 1.3; margin-bottom: 10px;
+}
+.hero-sub {
+  font-size: 13px; color: var(--rose-600); line-height: 1.7; margin-bottom: 18px;
+}
+.hero-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--white); border: 2px solid var(--rose-md);
+  border-radius: 99px; padding: 6px 6px 6px 16px;
+  max-width: 400px; transition: border-color .2s;
+}
+.hero-search:focus-within { border-color: var(--rose); }
+.hero-search i  { font-size: 17px; color: var(--gray-400); }
+.hero-search input { flex: 1; font-size: 13px; color: var(--gray-900); }
+.hero-search input::placeholder { color: var(--gray-400); }
+.hero-stats { display: flex; gap: 24px; margin-top: 18px; }
+.stat-n { font-size: 18px; font-weight: 700; color: var(--rose-dk); }
+.stat-l { font-size: 11px; color: var(--rose-600); }
+
+.hero-langs { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.lang-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--rose-md);
+  border-radius: var(--radius-md); padding: 7px 14px;
+  font-size: 12px; color: var(--rose-dk);
+}
+.lang-badge .flag { font-size: 18px; }
+
+/* ===== LAYOUT ===== */
+.body-wrap {
+  max-width: 1140px; margin: 0 auto;
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: 200px 1fr 178px;
+  gap: 18px;
+}
+
+/* ===== CARD BASE ===== */
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar { display: flex; flex-direction: column; gap: 12px; }
+.section-label {
+  padding: 12px 14px 6px;
+  font-size: 10px; font-weight: 600; color: var(--gray-400);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.smenu { padding: 0 8px 8px; display: flex; flex-direction: column; gap: 1px; }
+.srow {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  font-size: 13px; color: var(--gray-500);
+  cursor: pointer; transition: background .12s, color .12s;
+  width: 100%; text-align: left;
+}
+.srow:hover { background: var(--gray-50); color: var(--gray-900); }
+.srow.on  { background: var(--rose-lt); color: var(--rose-dk); font-weight: 500; }
+.srow i   { font-size: 16px; }
+.sbadge {
+  margin-left: auto; font-size: 10px;
+  background: var(--rose); color: var(--white);
+  padding: 1px 6px; border-radius: 99px;
+}
+.sdot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; }
+
+.age-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 10px; }
+.age-chip {
+  padding: 7px 4px; border-radius: var(--radius-sm);
+  font-size: 11px; border: 1px solid var(--gray-100);
+  color: var(--gray-500); cursor: pointer;
+  text-align: center; line-height: 1.3;
+  transition: border-color .15s, background .15s, color .15s;
+  background: transparent;
+}
+.age-chip:hover { border-color: var(--rose-md); background: var(--rose-lt); color: var(--rose-dk); }
+.age-chip.on { border-color: var(--rose); background: var(--rose-lt); color: var(--rose-dk); font-weight: 500; }
+
+.activity-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 14px; font-size: 12px;
+  border-bottom: 1px solid var(--gray-50);
+}
+.activity-row:last-child { border-bottom: none; }
+.act-label { color: var(--gray-500); width: 48px; font-size: 11px; }
+.act-bar  { flex: 1; height: 4px; background: var(--gray-100); border-radius: 99px; overflow: hidden; }
+.act-fill { height: 100%; border-radius: 99px; background: var(--rose-md); }
+.act-val  { font-size: 11px; font-weight: 500; color: var(--gray-700); width: 26px; text-align: right; }
+.act-val.live { color: var(--sage); }
+
+/* ===== FEED ===== */
+.feed { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.feed-topbar { display: flex; align-items: center; justify-content: space-between; }
+.tab-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--gray-200); color: var(--gray-500);
+  transition: all .15s; background: var(--white);
+}
+.tab-btn:hover { border-color: var(--rose-md); color: var(--rose-600); }
+.tab-btn.on { background: var(--gray-900); color: var(--white); border-color: transparent; }
+.write-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 18px; background: var(--rose); color: var(--white);
+  border-radius: 99px; font-size: 13px; font-weight: 500;
+  transition: background .15s;
+}
+.write-btn:hover { background: var(--rose-600); }
+.write-btn i { font-size: 15px; }
+
+/* Post card */
+.post-card {
+  background: var(--white); border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg); padding: 18px;
+  cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  box-shadow: var(--shadow-sm);
+}
+.post-card:hover { border-color: var(--rose-md); box-shadow: var(--shadow-md); }
+.post-header { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+.pava {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; flex-shrink: 0;
+}
+.pname { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+.pmeta { font-size: 11px; color: var(--gray-400); }
+.pcat {
+  margin-left: auto; font-size: 11px; font-weight: 500;
+  padding: 3px 10px; border-radius: 99px;
+}
+.cat-kinder { background: var(--lav-lt);   color: var(--lav-dk); }
+.cat-elem   { background: var(--sage-lt);  color: var(--sage-dk); }
+.cat-item   { background: var(--blush-lt); color: var(--blush); }
+.cat-high   { background: var(--rose-lt);  color: var(--rose-dk); }
+.cat-acad   { background: var(--amber-lt); color: var(--amber-dk); }
+
+.post-title {
+  font-size: 14px; font-weight: 500; color: var(--gray-900);
+  margin-bottom: 7px; line-height: 1.45;
+  transition: color .15s;
+}
+.post-card:hover .post-title { color: var(--rose); }
+.post-body {
+  font-size: 12px; color: var(--gray-500); line-height: 1.65;
+  margin-bottom: 11px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ptags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+.ptag {
+  font-size: 11px; padding: 2px 8px;
+  background: var(--gray-50); color: var(--gray-400); border-radius: 99px;
+}
+.pfoot {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 10px; border-top: 1px solid var(--gray-50);
+}
+.pfi { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--gray-400); }
+.pfi i { font-size: 14px; }
+.plike-btn {
+  margin-left: auto; display: flex; align-items: center; gap: 4px;
+  font-size: 13px; font-weight: 500; color: var(--gray-300);
+  transition: color .15s; padding: 4px 8px; border-radius: var(--radius-sm);
+}
+.plike-btn:hover { color: var(--rose); background: var(--rose-lt); }
+.plike-btn.liked { color: var(--rose); }
+.plike-btn i { font-size: 16px; }
+
+/* Member tier banner */
+.tier-banner {
+  background: var(--lav-lt); border: 1px solid #D0CDFA;
+  border-radius: var(--radius-lg); padding: 16px;
+}
+.tier-title {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 500; color: var(--lav-dk); margin-bottom: 12px;
+}
+.tier-title i { font-size: 16px; }
+.tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tier-chip {
+  background: var(--white); border-radius: var(--radius-md); padding: 10px 8px; text-align: center;
+}
+.tier-chip.t-seed  { border: 1px solid var(--gray-200); }
+.tier-chip.t-bloom { border: 1px solid #F0D4A0; }
+.tier-chip.t-rose  { border: 1px solid var(--rose-md); }
+.tier-chip.t-guard { border: 1px solid #D0CDFA; }
+.tier-code { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.tier-chip.t-seed  .tier-code { color: var(--gray-400); }
+.tier-chip.t-bloom .tier-code { color: var(--amber); }
+.tier-chip.t-rose  .tier-code { color: var(--rose); }
+.tier-chip.t-guard .tier-code { color: var(--lav); }
+.tier-name { font-size: 12px; font-weight: 500; }
+.tier-chip.t-seed  .tier-name { color: var(--gray-400); }
+.tier-chip.t-bloom .tier-name { color: var(--amber-dk); }
+.tier-chip.t-rose  .tier-name { color: var(--rose-dk); }
+.tier-chip.t-guard .tier-name { color: var(--lav-dk); }
+.tier-desc { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+
+.load-more {
+  width: 100%; padding: 11px; border-radius: 99px;
+  border: 1.5px solid var(--rose-md); color: var(--rose-dk);
+  font-size: 13px; font-weight: 500; background: var(--white);
+  transition: background .15s;
+}
+.load-more:hover { background: var(--rose-lt); }
+
+/* ===== RIGHT COLUMN ===== */
+.rcol { display: flex; flex-direction: column; gap: 12px; }
+.rcard { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); }
+.rtitle {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: var(--gray-700); margin-bottom: 10px;
+}
+.rtitle i { font-size: 15px; color: var(--rose); }
+
+.hot-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--gray-50); cursor: pointer; }
+.hot-row:last-child { border-bottom: none; }
+.hot-row:hover .hot-text { color: var(--rose); }
+.hot-n { font-size: 11px; font-weight: 700; color: var(--rose); min-width: 14px; }
+.hot-text { font-size: 11px; color: var(--gray-700); line-height: 1.4; transition: color .15s; }
+.new-pill {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  background: var(--rose); color: var(--white);
+  padding: 1px 4px; border-radius: 3px; margin-left: 4px; vertical-align: 1px;
+}
+
+.deal-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--gray-50); cursor: pointer; }
+.deal-row:last-child { border-bottom: none; }
+.deal-name { font-size: 12px; font-weight: 500; color: var(--gray-800); }
+.deal-orig { font-size: 10px; color: var(--gray-400); text-decoration: line-through; }
+.deal-price { font-size: 12px; font-weight: 700; color: var(--blush); }
+
+.school-row { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--gray-50); align-items: center; cursor: pointer; }
+.school-row:last-child { border-bottom: none; }
+.school-ico {
+  width: 30px; height: 30px; border-radius: var(--radius-sm);
+  background: var(--sage-lt); display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.school-name { font-size: 11px; font-weight: 500; color: var(--gray-800); }
+.school-loc  { font-size: 10px; color: var(--gray-400); }
+.school-rating { margin-left: auto; display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.school-rating i { font-size: 11px; color: var(--amber); }
+.school-rating span { font-size: 11px; font-weight: 600; color: var(--gray-700); }
+
+.app-promo {
+  background: var(--rose-lt); border: 1px solid var(--rose-md);
+  border-radius: var(--radius-lg); padding: 14px;
+}
+.app-promo-title { font-size: 12px; font-weight: 600; color: var(--rose-dk); margin-bottom: 5px; }
+.app-promo-sub   { font-size: 11px; color: var(--rose-600); line-height: 1.5; margin-bottom: 10px; }
+.app-promo-btn {
+  width: 100%; padding: 8px; background: var(--rose); color: var(--white);
+  border-radius: var(--radius-sm); font-size: 11px; font-weight: 500;
+  transition: background .15s;
+}
+.app-promo-btn:hover { background: var(--rose-600); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 200; align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: var(--radius-xl);
+  padding: 28px; width: 480px; max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gray-100); color: var(--gray-500);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.modal-close:hover { background: var(--gray-200); }
+.modal h2 { font-size: 17px; font-weight: 600; color: var(--gray-900); margin-bottom: 18px; }
+.modal-field { margin-bottom: 14px; }
+.modal-field label { display: block; font-size: 12px; font-weight: 500; color: var(--gray-500); margin-bottom: 5px; }
+.modal-input {
+  width: 100%; padding: 10px 14px; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md); font-size: 13px; color: var(--gray-900);
+  font-family: inherit; transition: border-color .15s;
+}
+.modal-input:focus { border-color: var(--rose); outline: none; }
+textarea.modal-input { resize: vertical; min-height: 90px; }
+.modal-cats { display: flex; gap: 6px; flex-wrap: wrap; }
+.modal-cat-btn {
+  padding: 5px 12px; border-radius: 99px; font-size: 12px;
+  border: 1.5px solid var(--gray-200); color: var(--gray-500);
+  transition: all .15s; background: var(--white);
+}
+.modal-cat-btn:hover, .modal-cat-btn.on { border-color: var(--rose); background: var(--rose-lt); color: var(--rose-dk); font-weight: 500; }
+.modal-footer { display: flex; gap: 8px; margin-top: 18px; }
+.modal-cancel { flex: 1; padding: 10px; border: 1.5px solid var(--gray-200); border-radius: 99px; font-size: 13px; color: var(--gray-500); font-family: inherit; background: var(--white); transition: background .15s; }
+.modal-cancel:hover { background: var(--gray-50); }
+.modal-submit { flex: 2; padding: 10px; background: var(--rose); color: var(--white); border-radius: 99px; font-size: 13px; font-weight: 500; font-family: inherit; transition: background .15s; }
+.modal-submit:hover { background: var(--rose-600); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--gray-900); color: var(--white);
+  padding: 10px 20px; border-radius: 99px; font-size: 13px; font-weight: 500;
+  z-index: 999; transition: transform .3s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a class="brand" href="#">
+    <div class="brand-mark">🌸</div>
+    <div class="brand-text">
+      <div class="brand-name">bloom<span>mom</span></div>
+      <div class="brand-sub">LA 엄마 커뮤니티</div>
+    </div>
+  </a>
+
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="setNav(this)">홈</button>
+    <button class="nav-btn" onclick="setNav(this)">학교·유치원</button>
+    <button class="nav-btn" onclick="setNav(this)">육아템</button>
+    <button class="nav-btn" onclick="setNav(this)">핫딜</button>
+    <button class="nav-btn" onclick="setNav(this)">중고거래</button>
+    <button class="nav-btn" onclick="setNav(this)">우리동네</button>
+  </div>
+
+  <div class="nav-right">
+    <div class="lang-pill">
+      <button class="lang-btn active" onclick="setLang(this)">한</button>
+      <button class="lang-btn" onclick="setLang(this)">EN</button>
+      <button class="lang-btn" onclick="setLang(this)">ES</button>
+      <button class="lang-btn" onclick="setLang(this)">日</button>
+      <button class="lang-btn" onclick="setLang(this)">中</button>
+    </div>
+    <button class="notif-btn"><i class="ti ti-bell"></i><span class="notif-dot"></span></button>
+    <div class="avatar">김</div>
+    <button class="btn-rose" onclick="openModal('join')">시작하기</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">📍 Los Angeles · California</div>
+    <h1>LA 엄마들의<br>가장 따뜻한 정보 공간</h1>
+    <p class="hero-sub">
+      학교 후기부터 육아템 추천까지 — 같은 동네 엄마들과 함께해요.<br>
+      한국어 · 영어 · 스페인어 · 일본어 · 중국어 지원
+    </p>
+    <div class="hero-search">
+      <i class="ti ti-search"></i>
+      <input type="text" placeholder="학교 이름, 육아템, 동네 검색..." id="searchInput">
+      <button class="btn-rose" style="padding:6px 16px; font-size:12px;" onclick="handleSearch()">검색</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">12,400+</div><div class="stat-l">엄마 회원</div></div>
+      <div><div class="stat-n">3,800+</div><div class="stat-l">학교·유치원 후기</div></div>
+      <div><div class="stat-n">5개 언어</div><div class="stat-l">다국어 지원</div></div>
+    </div>
+  </div>
+  <div class="hero-langs">
+    <div class="lang-badge"><span class="flag">🇰🇷</span> 한국어 지원</div>
+    <div class="lang-badge"><span class="flag">🇺🇸</span> English</div>
+    <div class="lang-badge"><span class="flag">🇲🇽</span> Español</div>
+    <div class="lang-badge"><span class="flag">🇯🇵</span> 日本語</div>
+    <div class="lang-badge"><span class="flag">🇨🇳</span> 中文</div>
+  </div>
+</section>
+
+<!-- ===== BODY ===== -->
+<div class="body-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Categories -->
+    <div class="card">
+      <div class="section-label">카테고리</div>
+      <div class="smenu">
+        <button class="srow on" onclick="setCategory(this)"><i class="ti ti-layout-grid"></i> 전체 피드</button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-baby-carriage"></i> 신생아·영아 <span class="sbadge">31</span></button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-school"></i> 유치원 정보</button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-building"></i> 초등학교</button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-book"></i> 중·고등 입시</button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-star"></i> 학원·과외</button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-heart"></i> 건강·소아과</button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-shopping-bag"></i> 육아템 추천</button>
+      </div>
+    </div>
+
+    <!-- Age -->
+    <div class="card">
+      <div class="section-label">아이 연령</div>
+      <div class="age-grid">
+        <button class="age-chip on" onclick="setAge(this)">0–12개월</button>
+        <button class="age-chip" onclick="setAge(this)">1–3세</button>
+        <button class="age-chip" onclick="setAge(this)">유치원<br>4–6세</button>
+        <button class="age-chip" onclick="setAge(this)">초등<br>7–12세</button>
+        <button class="age-chip" onclick="setAge(this)">중·고등<br>13–18세</button>
+        <button class="age-chip" onclick="setAge(this)">대학 입시</button>
+      </div>
+    </div>
+
+    <!-- Locations -->
+    <div class="card">
+      <div class="section-label">우리 동네</div>
+      <div class="smenu">
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-map-pin"></i> Koreatown <span class="sdot" style="background:#D4537E"></span></button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-map-pin"></i> Torrance   <span class="sdot" style="background:#1D9E75"></span></button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-map-pin"></i> Cerritos   <span class="sdot" style="background:#7F77DD"></span></button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-map-pin"></i> Irvine     <span class="sdot" style="background:#BA7517"></span></button>
+        <button class="srow" onclick="setCategory(this)"><i class="ti ti-map-pin"></i> Fullerton  <span class="sdot" style="background:#D85A30"></span></button>
+        <button class="srow" style="font-size:12px; color:var(--rose);" onclick="showToast('더 많은 지역을 준비 중이에요 🗺️')">+ 지역 더 보기</button>
+      </div>
+    </div>
+
+    <!-- Activity -->
+    <div class="card" style="padding-bottom:4px;">
+      <div class="section-label">오늘 활동</div>
+      <div class="activity-row"><span class="act-label">오늘 글</span><div class="act-bar"><div class="act-fill" style="width:72%"></div></div><span class="act-val">72</span></div>
+      <div class="activity-row"><span class="act-label">새 후기</span><div class="act-bar"><div class="act-fill" style="width:45%; background:var(--lav-lt)"></div></div><span class="act-val">18</span></div>
+      <div class="activity-row"><span class="act-label">접속 중</span><div class="act-bar"><div class="act-fill" style="width:60%; background:var(--sage-lt)"></div></div><span class="act-val live">241</span></div>
+    </div>
+  </aside>
+
+  <!-- FEED -->
+  <main class="feed">
+    <div class="feed-topbar">
+      <div class="tab-row">
+        <button class="tab-btn on" onclick="setTab(this)">최신순</button>
+        <button class="tab-btn" onclick="setTab(this)">인기순</button>
+        <button class="tab-btn" onclick="setTab(this)">학교 후기</button>
+        <button class="tab-btn" onclick="setTab(this)">육아템</button>
+        <button class="tab-btn" onclick="setTab(this)">Q&amp;A</button>
+      </div>
+      <button class="write-btn" onclick="openModal('write')"><i class="ti ti-pencil"></i> 글쓰기</button>
+    </div>
+
+    <!-- Post 1 -->
+    <article class="post-card" onclick="showToast('게시글 상세 페이지 — 준비 중이에요 🚧')">
+      <div class="post-header">
+        <div class="pava" style="background:var(--sage-lt); color:var(--sage-dk);">박</div>
+        <div><div class="pname">박지수맘</div><div class="pmeta">2시간 전 · Torrance</div></div>
+        <span class="pcat cat-kinder">유치원 후기</span>
+      </div>
+      <div class="post-title">Torrance YMCA 유치원 6개월 솔직 후기 — 한국어 선생님 계세요</div>
+      <div class="post-body">처음 적응 걱정 많이 했는데 한국어 선생님이 계셔서 아이가 편안하게 적응했어요. 커리큘럼도 다양하고 급식 퀄리티가 생각보다 훨씬 좋아요. 특히 야외활동 프로그램이 인상적이었고...</div>
+      <div class="ptags"><span class="ptag">#Torrance</span><span class="ptag">#YMCA</span><span class="ptag">#4세</span><span class="ptag">#한국어교사</span></div>
+      <div class="pfoot">
+        <span class="pfi"><i class="ti ti-message"></i> 18</span>
+        <span class="pfi"><i class="ti ti-eye"></i> 342</span>
+        <button class="plike-btn liked" onclick="toggleLike(event,this)"><i class="ti ti-heart-filled"></i> <span>47</span></button>
+      </div>
+    </article>
+
+    <!-- Post 2 -->
+    <article class="post-card" onclick="showToast('게시글 상세 페이지 — 준비 중이에요 🚧')">
+      <div class="post-header">
+        <div class="pava" style="background:var(--amber-lt); color:var(--amber-dk);">김</div>
+        <div><div class="pname">두아이맘 김영주</div><div class="pmeta">4시간 전 · Cerritos</div></div>
+        <span class="pcat cat-elem">초등학교</span>
+      </div>
+      <div class="post-title">Cerritos 초등 3곳 직접 비교 — API 점수 + 한인 비율 + 방과후 프로그램</div>
+      <div class="post-body">직접 발품 팔아서 Patricia Nixon, Carmenita, Leal 투어하고 왔어요. 각 학교 교장 선생님과 면담도 했고요. 한인 비율, API 점수, 방과후 프로그램 세 가지 기준으로...</div>
+      <div class="ptags"><span class="ptag">#Cerritos</span><span class="ptag">#초등학교비교</span><span class="ptag">#API점수</span><span class="ptag">#7세</span></div>
+      <div class="pfoot">
+        <span class="pfi"><i class="ti ti-message"></i> 31</span>
+        <span class="pfi"><i class="ti ti-eye"></i> 891</span>
+        <button class="plike-btn liked" onclick="toggleLike(event,this)"><i class="ti ti-heart-filled"></i> <span>124</span></button>
+      </div>
+    </article>
+
+    <!-- Post 3 -->
+    <article class="post-card" onclick="showToast('게시글 상세 페이지 — 준비 중이에요 🚧')">
+      <div class="post-header">
+        <div class="pava" style="background:var(--rose-lt); color:var(--rose-dk);">이</div>
+        <div><div class="pname">이소연맘</div><div class="pmeta">어제 · Koreatown</div></div>
+        <span class="pcat cat-item">육아템 추천</span>
+      </div>
+      <div class="post-title">둘째 키우면서 찐으로 필요한 신생아템만 골랐어요 — Amazon 리스트 공유</div>
+      <div class="post-body">첫째 때 너무 많이 사서 후회했어요. 둘째 키우면서 진짜 필요한 것만! Hatch sound machine, 유모차 비교, 수유쿠션 3종 직접 써본 후기. 총 예산 $400 이하로 완성...</div>
+      <div class="ptags"><span class="ptag">#신생아</span><span class="ptag">#Amazon</span><span class="ptag">#육아템</span><span class="ptag">#예산육아</span></div>
+      <div class="pfoot">
+        <span class="pfi"><i class="ti ti-message"></i> 52</span>
+        <span class="pfi"><i class="ti ti-eye"></i> 1,241</span>
+        <button class="plike-btn" onclick="toggleLike(event,this)"><i class="ti ti-heart"></i> <span>203</span></button>
+      </div>
+    </article>
+
+    <!-- Post 4 -->
+    <article class="post-card" onclick="showToast('게시글 상세 페이지 — 준비 중이에요 🚧')">
+      <div class="post-header">
+        <div class="pava" style="background:var(--lav-lt); color:var(--lav-dk);">정</div>
+        <div><div class="pname">정하은맘</div><div class="pmeta">2일 전 · Irvine</div></div>
+        <span class="pcat cat-high">중·고등 입시</span>
+      </div>
+      <div class="post-title">Irvine 고등학교 AP 과목 선택 어떻게 하셨나요? 10학년 맘 질문이요</div>
+      <div class="post-body">이번 가을에 10학년 되는 아이인데요, AP 과목 몇 개 들어야 UC 지원할 때 경쟁력이 있을지 고민이에요. 특히 AP Lang vs AP Lit 어떤 게 더 나을지...</div>
+      <div class="ptags"><span class="ptag">#Irvine</span><span class="ptag">#AP과목</span><span class="ptag">#고등학교</span><span class="ptag">#UC입시</span></div>
+      <div class="pfoot">
+        <span class="pfi"><i class="ti ti-message"></i> 24</span>
+        <span class="pfi"><i class="ti ti-eye"></i> 567</span>
+        <button class="plike-btn" onclick="toggleLike(event,this)"><i class="ti ti-heart"></i> <span>89</span></button>
+      </div>
+    </article>
+
+    <!-- Post 5 -->
+    <article class="post-card" onclick="showToast('게시글 상세 페이지 — 준비 중이에요 🚧')">
+      <div class="post-header">
+        <div class="pava" style="background:var(--blush-lt); color:var(--blush);">최</div>
+        <div><div class="pname">최미경맘</div><div class="pmeta">3일 전 · Fullerton</div></div>
+        <span class="pcat cat-acad">학원·교육</span>
+      </div>
+      <div class="post-title">Fullerton 주변 한국어 학원 추천받아요 — 7세 아이 이중언어 유지하고 싶어요</div>
+      <div class="post-body">미국서 태어난 아이라 한국어가 점점 약해지고 있어요. 주말 한국어 학교나 개인 튜터 써보신 분 계세요? 특히 읽기 쓰기 집중적으로 해주는 곳 찾고 있어요...</div>
+      <div class="ptags"><span class="ptag">#Fullerton</span><span class="ptag">#한국어학원</span><span class="ptag">#이중언어</span><span class="ptag">#7세</span></div>
+      <div class="pfoot">
+        <span class="pfi"><i class="ti ti-message"></i> 15</span>
+        <span class="pfi"><i class="ti ti-eye"></i> 334</span>
+        <button class="plike-btn" onclick="toggleLike(event,this)"><i class="ti ti-heart"></i> <span>61</span></button>
+      </div>
+    </article>
+
+    <!-- Member tier -->
+    <div class="tier-banner">
+      <div class="tier-title"><i class="ti ti-crown"></i> 회원 등급 &amp; 열람 권한</div>
+      <div class="tier-grid">
+        <div class="tier-chip t-seed">
+          <div class="tier-code">S</div>
+          <div class="tier-name">새싹</div>
+          <div class="tier-desc">기본 피드</div>
+        </div>
+        <div class="tier-chip t-bloom">
+          <div class="tier-code">B</div>
+          <div class="tier-name">블룸</div>
+          <div class="tier-desc">학교 후기</div>
+        </div>
+        <div class="tier-chip t-rose">
+          <div class="tier-code">R</div>
+          <div class="tier-name">로즈</div>
+          <div class="tier-desc">핫딜 + 중고</div>
+        </div>
+        <div class="tier-chip t-guard">
+          <div class="tier-code">G</div>
+          <div class="tier-name">가디언</div>
+          <div class="tier-desc">전체 콘텐츠</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="load-more" onclick="showToast('더 많은 글을 불러오고 있어요 ✨')">더 많은 글 보기 →</button>
+  </main>
+
+  <!-- RIGHT COLUMN -->
+  <aside class="rcol">
+    <div class="rcard">
+      <div class="rtitle"><i class="ti ti-flame"></i> 지금 핫해요</div>
+      <div class="hot-row" onclick="showToast('게시글로 이동합니다 →')">
+        <span class="hot-n">1</span><span class="hot-text">Irvine vs Cerritos 학군 비교<span class="new-pill">NEW</span></span>
+      </div>
+      <div class="hot-row" onclick="showToast('게시글로 이동합니다 →')">
+        <span class="hot-n">2</span><span class="hot-text">Costco 유아용품 공동구매 모집</span>
+      </div>
+      <div class="hot-row" onclick="showToast('게시글로 이동합니다 →')">
+        <span class="hot-n">3</span><span class="hot-text">SAT 준비 10학년부터?</span>
+      </div>
+      <div class="hot-row" onclick="showToast('게시글로 이동합니다 →')">
+        <span class="hot-n">4</span><span class="hot-text">Torrance 소아과 추천해줘요</span>
+      </div>
+      <div class="hot-row" onclick="showToast('게시글로 이동합니다 →')">
+        <span class="hot-n">5</span><span class="hot-text">유치원 대기리스트 타이밍</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rtitle"><i class="ti ti-tag"></i> 오늘의 핫딜</div>
+      <div class="deal-row" onclick="showToast('핫딜 페이지로 이동합니다 →')">
+        <div><div class="deal-name">Graco 유모차</div><div class="deal-orig">$289</div></div>
+        <div class="deal-price">$179</div>
+      </div>
+      <div class="deal-row" onclick="showToast('핫딜 페이지로 이동합니다 →')">
+        <div><div class="deal-name">Lovevery Play Kit</div><div class="deal-orig">$80/mo</div></div>
+        <div class="deal-price">$59</div>
+      </div>
+      <div class="deal-row" onclick="showToast('핫딜 페이지로 이동합니다 →')">
+        <div><div class="deal-name">Skip Hop 가방</div><div class="deal-orig">$65</div></div>
+        <div class="deal-price">$38</div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rtitle"><i class="ti ti-school"></i> 인기 학교</div>
+      <div class="school-row" onclick="showToast('학교 상세 페이지 — 준비 중이에요 🚧')">
+        <div class="school-ico">🏫</div>
+        <div><div class="school-name">Lincoln Elementary</div><div class="school-loc">Torrance</div></div>
+        <div class="school-rating"><i class="ti ti-star-filled"></i><span>4.5</span></div>
+      </div>
+      <div class="school-row" onclick="showToast('학교 상세 페이지 — 준비 중이에요 🚧')">
+        <div class="school-ico">🏫</div>
+        <div><div class="school-name">Nixon Elementary</div><div class="school-loc">Cerritos</div></div>
+        <div class="school-rating"><i class="ti ti-star-filled"></i><span>4.3</span></div>
+      </div>
+      <div class="school-row" onclick="showToast('학교 상세 페이지 — 준비 중이에요 🚧')">
+        <div class="school-ico">🎒</div>
+        <div><div class="school-name">YMCA Preschool</div><div class="school-loc">Torrance</div></div>
+        <div class="school-rating"><i class="ti ti-star-filled"></i><span>4.7</span></div>
+      </div>
+    </div>
+
+    <div class="app-promo">
+      <div class="app-promo-title">📱 앱 출시 예정</div>
+      <div class="app-promo-sub">앱에서 더 빠르게 알림을 받아보세요. 지금 출시 알림 신청하세요!</div>
+      <button class="app-promo-btn" onclick="openModal('app')">알림 신청 →</button>
+    </div>
+  </aside>
+
+</div><!-- /body-wrap -->
+
+<!-- ===== WRITE MODAL ===== -->
+<div class="modal-overlay" id="modal-write">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('write')"><i class="ti ti-x"></i></button>
+    <h2>✏️ 새 글 작성</h2>
+    <div class="modal-field">
+      <label>카테고리</label>
+      <div class="modal-cats">
+        <button class="modal-cat-btn on" onclick="setCat(this)">유치원 후기</button>
+        <button class="modal-cat-btn" onclick="setCat(this)">초등학교</button>
+        <button class="modal-cat-btn" onclick="setCat(this)">중·고등 입시</button>
+        <button class="modal-cat-btn" onclick="setCat(this)">육아템 추천</button>
+        <button class="modal-cat-btn" onclick="setCat(this)">학원·교육</button>
+        <button class="modal-cat-btn" onclick="setCat(this)">건강·소아과</button>
+        <button class="modal-cat-btn" onclick="setCat(this)">Q&amp;A</button>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>제목</label>
+      <input type="text" class="modal-input" placeholder="제목을 입력해주세요">
+    </div>
+    <div class="modal-field">
+      <label>내용</label>
+      <textarea class="modal-input" placeholder="다른 엄마들과 정보를 공유해보세요 🌸"></textarea>
+    </div>
+    <div class="modal-field">
+      <label>태그 (예: #Torrance #4세)</label>
+      <input type="text" class="modal-input" placeholder="#태그 입력">
+    </div>
+    <div class="modal-footer">
+      <button class="modal-cancel" onclick="closeModal('write')">취소</button>
+      <button class="modal-submit" onclick="submitPost()">게시하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JOIN MODAL ===== -->
+<div class="modal-overlay" id="modal-join">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('join')"><i class="ti ti-x"></i></button>
+    <h2>🌸 BloomMom LA 시작하기</h2>
+    <div class="modal-field">
+      <label>닉네임 (예: 박지수맘)</label>
+      <input type="text" class="modal-input" placeholder="닉네임 입력">
+    </div>
+    <div class="modal-field">
+      <label>이메일</label>
+      <input type="email" class="modal-input" placeholder="이메일 입력">
+    </div>
+    <div class="modal-field">
+      <label>비밀번호</label>
+      <input type="password" class="modal-input" placeholder="비밀번호 입력">
+    </div>
+    <div class="modal-field">
+      <label>우리 동네</label>
+      <select class="modal-input" style="appearance:none;">
+        <option>Koreatown</option>
+        <option>Torrance</option>
+        <option>Cerritos</option>
+        <option>Irvine</option>
+        <option>Fullerton</option>
+        <option>기타</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-cancel" onclick="closeModal('join')">취소</button>
+      <button class="modal-submit" onclick="submitJoin()">가입하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP NOTIFY MODAL ===== -->
+<div class="modal-overlay" id="modal-app">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('app')"><i class="ti ti-x"></i></button>
+    <h2>📱 앱 출시 알림 신청</h2>
+    <p style="font-size:13px; color:var(--gray-500); margin-bottom:18px; line-height:1.6;">
+      BloomMom LA 앱이 출시되면 가장 먼저 알려드릴게요! 이메일만 남겨주세요 🌸
+    </p>
+    <div class="modal-field">
+      <label>이메일</label>
+      <input type="email" class="modal-input" placeholder="이메일 입력">
+    </div>
+    <div class="modal-footer">
+      <button class="modal-cancel" onclick="closeModal('app')">취소</button>
+      <button class="modal-submit" onclick="submitApp()">신청하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// --- Nav ---
+function setNav(btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// --- Language ---
+function setLang(btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('언어가 변경되었어요: ' + btn.textContent + ' 🌐');
+}
+
+// --- Sidebar category ---
+function setCategory(btn) {
+  document.querySelectorAll('.srow').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// --- Age chip ---
+function setAge(btn) {
+  document.querySelectorAll('.age-chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// --- Feed tab ---
+function setTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// --- Like toggle ---
+function toggleLike(event, btn) {
+  event.stopPropagation();
+  const liked = btn.classList.toggle('liked');
+  const count = btn.querySelector('span');
+  const n = parseInt(count.textContent);
+  count.textContent = liked ? n + 1 : n - 1;
+  btn.querySelector('i').className = liked ? 'ti ti-heart-filled' : 'ti ti-heart';
+}
+
+// --- Modal ---
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+}
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+// --- Write modal cat ---
+function setCat(btn) {
+  document.querySelectorAll('.modal-cat-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// --- Submit actions ---
+function submitPost() {
+  closeModal('write');
+  showToast('게시글이 등록되었어요! 🌸');
+}
+function submitJoin() {
+  closeModal('join');
+  showToast('가입을 환영해요! 🎉 BloomMom LA에 오신 걸 환영해요!');
+}
+function submitApp() {
+  closeModal('app');
+  showToast('앱 출시 알림 신청 완료! 📱 출시되면 바로 알려드릴게요.');
+}
+
+// --- Search ---
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) showToast('"' + q + '" 검색 중... 🔍');
+  else showToast('검색어를 입력해주세요');
+}
+document.getElementById('searchInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') handleSearch();
+});
+
+// --- Toast ---
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
